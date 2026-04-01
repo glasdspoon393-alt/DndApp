@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Combate - Compendio del Maestro</title>
+</head>
+<body>
+  <h1>Módulo de Combate</h1>
+
+  <form id="crearEncuentro" action="/combate/crear" method="post">
+    <label>Nombre del encuentro: <input name="nombre" value="Encuentro 1"></label><br>
+    <label>Peso objetivo: <input name="pesoObjetivo" value="15" type="number"></label><br>
+    <button type="submit">Crear encuentro</button>
+  </form>
+
+  <form id="agregarEnemigo" action="/combate/agregar" method="post">
+    <label>ID enemigo: <input name="id" required></label><br>
+    <label>Cantidad: <input name="cantidad" value="1" type="number" min="1"></label><br>
+    <button type="submit">Agregar enemigo</button>
+  </form>
+
+  <button id="btnIniciar">Iniciar combate</button>
+  <button id="btnAvanzar">Avanzar turno</button>
+
+  <pre id="estado">Cargando...</pre>
+
+  <script>
+    const actualizarEstado = () => {
+      fetch('/api/combate/estado')
+        .then(r => r.json())
+        .then(data => {
+          document.getElementById('estado').textContent = JSON.stringify(data, null, 2);
+        })
+        .catch(() => document.getElementById('estado').textContent = 'No hay combate activo.');
+    };
+
+    document.getElementById('btnIniciar').addEventListener('click', () => {
+      fetch('/api/combate/iniciar', { method: 'POST' })
+        .then(r => r.json())
+        .then(() => actualizarEstado());
+    });
+
+    document.getElementById('btnAvanzar').addEventListener('click', () => {
+      fetch('/api/combate/avanzar', { method: 'POST' })
+        .then(r => r.json())
+        .then(() => actualizarEstado());
+    });
+
+    actualizarEstado();
+  </script>
+</body>
+</html>

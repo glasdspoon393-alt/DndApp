@@ -1,0 +1,10 @@
+[
+    {
+        "id": 1,
+        "name": "Espada Larga",
+        "precio": 50,
+        "peso": 3,
+        "description": "Una espada larga es un arma de filo que se utiliza para el combate cuerpo a cuerpo. Es más larga que una espada corta y generalmente tiene una hoja recta y afilada. La espada larga es conocida por su alcance y versatilidad, lo que la convierte en una opción popular entre los guerreros y aventureros.",
+        "damage": "1d8"
+    }
+]

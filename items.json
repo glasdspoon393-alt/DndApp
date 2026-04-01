@@ -1,0 +1,101 @@
+[
+    {
+        "id": 1,
+        "name": "Raciones",
+        "precio": 10,
+        "compra": 9,
+        "venta": 11,
+        "impuestoImperial": 13,
+        "peso": 1
+    },
+    {
+        "id": 2,
+        "name": "Medicinas basicas",
+        "precio": 20,
+        "compra": 17,
+        "venta": 22,
+        "impuestoImperial": 26,
+        "peso": 1
+    },
+    {
+        "id": 3,
+        "name": "Bienes basicos",
+        "precio": 20,
+        "compra": 17,
+        "venta": 22,
+        "impuestoImperial": 26,
+        "peso": 2
+    },
+    {
+        "id": 4,
+        "name": "Mercancia de lujo",
+        "precio": 250,
+        "compra": 212,
+        "venta": 275,
+        "impuestoImperial": 325,
+        "peso": 5
+    },
+    {
+        "id": 5,
+        "name": "Narcoticos",
+        "precio": 50,
+        "compra": 43,
+        "venta": 55,
+        "impuestoImperial": -1,
+        "peso": 1
+    },
+    {
+        "id": 6,
+        "name": "Combustible pobre",
+        "precio": 15,
+        "compra": 13,
+        "venta": 17,
+        "impuestoImperial": 18,
+        "peso": 3
+    },
+    {
+        "id": 7,
+        "name": "Combustible refinado",
+        "precio": 35,
+        "compra": 30,
+        "venta": 39,
+        "impuestoImperial": 46,
+        "peso": 3
+    },
+    {
+        "id": 8,
+        "name": "Medicinas medianas",
+        "precio": 50,
+        "compra": 43,
+        "venta": 55,
+        "impuestoImperial": 65,
+        "peso": 1
+    },
+    {
+        "id": 9,
+        "name": "Municion ligera",
+        "precio": 20,
+        "compra": 17,
+        "venta": 22,
+        "impuestoImperial": 26,
+        "peso": 2
+    },
+    {
+        "id": 10,
+        "name": "Municion mediana",
+        "precio": 30,
+        "compra": 26,
+        "venta": 33,
+        "impuestoImperial": 39,
+        "peso": 3
+    },
+    {
+        "id": 11,
+        "name": "Municion pesada",
+        "precio": 50,
+        "compra": 43,
+        "venta": 55,
+        "impuestoImperial": 65,
+        "peso": 4
+    }
+]

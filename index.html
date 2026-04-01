@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Compendio del Maestro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;800&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg:        #0d0c0a;
+    --bg2:       #131210;
+    --bg3:       #1a1815;
+    --panel:     #1e1c18;
+    --border:    #3a3428;
+    --amber:     #c8922a;
+    --amber-glow:#e8b84b;
+    --amber-dim: #7a5a18;
+    --red:       #b03c3c;
+    --red-glow:  #d94f4f;
+    --green:     #4a7c59;
+    --green-glow:#6ab87e;
+    --blue:      #3a6080;
+    --blue-glow: #5aa0cc;
+    --text:      #d4c9a8;
+    --text-dim:  #7a7060;
+    --text-bright:#f0e8cc;
+    --ff-title:  'Cinzel', serif;
+    --ff-body:   'Crimson Pro', serif;
+    --ff-mono:   'Share Tech Mono', monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--ff-body);
+    font-size: 16px;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── FONDO TEXTURA ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(200,146,42,0.08) 0%, transparent 60%),
+      url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.015'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── HEADER ── */
+  .site-header {
+    position: relative;
+    text-align: center;
+    padding: 3rem 2rem 2rem;
+    border-bottom: 1px solid var(--border);
+    z-index: 1;
+  }
+  .site-header::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--amber), transparent);
+  }
+
+  .header-ornament {
+    font-family: var(--ff-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.4em;
+    color: var(--amber-dim);
+    text-transform: uppercase;
+    margin-bottom: 0.8rem;
+    animation: fadeIn 1s ease both;
+  }
+
+  .site-title {
+    font-family: var(--ff-title);
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 800;
+    color: var(--amber-glow);
+    letter-spacing: 0.05em;
+    text-shadow: 0 0 40px rgba(200,146,42,0.4), 0 2px 4px rgba(0,0,0,0.8);
+    animation: fadeIn 1.2s ease both 0.1s;
+    line-height: 1.1;
+  }
+
+  .site-subtitle {
+    font-family: var(--ff-body);
+    font-style: italic;
+    font-weight: 300;
+    color: var(--text-dim);
+    font-size: 1rem;
+    letter-spacing: 0.15em;
+    margin-top: 0.5rem;
+    animation: fadeIn 1.4s ease both 0.2s;
+  }
+
+  /* ── NAVEGACIÓN / INDEX ── */
+  #index {
+    position: relative;
+    z-index: 1;
+    max-width: 900px;
+    margin: 4rem auto 2rem;
+    padding: 0 1.5rem;
+    animation: fadeUp 1s ease both 0.3s;
+  }
+
+  .section-label {
+    font-family: var(--ff-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    color: var(--amber-dim);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .section-label::before, .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .nav-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+  }
+
+  .nav-btn {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4rem;
+    padding: 1.4rem 1.6rem;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    cursor: pointer;
+    text-decoration: none;
+    color: var(--text);
+    transition: border-color 0.2s, background 0.2s, transform 0.15s;
+    overflow: hidden;
+    font-family: inherit;
+  }
+  .nav-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, transparent 60%, rgba(200,146,42,0.04));
+    pointer-events: none;
+  }
+  .nav-btn::after {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--accent, var(--amber));
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform 0.2s ease;
+  }
+  .nav-btn:hover {
+    border-color: var(--accent, var(--amber));
+    background: var(--bg3);
+    transform: translateY(-2px);
+  }
+  .nav-btn:hover::after { transform: scaleY(1); }
+
+  .nav-btn .btn-icon {
+    font-size: 1.4rem;
+    line-height: 1;
+    margin-bottom: 0.2rem;
+  }
+  .nav-btn .btn-title {
+    font-family: var(--ff-title);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-bright);
+    letter-spacing: 0.05em;
+  }
+  .nav-btn .btn-desc {
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    font-style: italic;
+    font-weight: 300;
+  }
+  .nav-btn .btn-tag {
+    position: absolute;
+    top: 0.6rem; right: 0.8rem;
+    font-family: var(--ff-mono);
+    font-size: 0.5rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 0.15rem 0.4rem;
+    border: 1px solid currentColor;
+    color: var(--accent, var(--amber-dim));
+    opacity: 0.6;
+  }
+
+  /* ── SECCIÓN CONSULTAR ── */
+  #consultar {
+    position: relative;
+    z-index: 1;
+    max-width: 1100px;
+    margin: 4rem auto;
+    padding: 0 1.5rem 4rem;
+    animation: fadeUp 1s ease both 0.5s;
+  }
+
+  .consultar-panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 2rem;
+  }
+
+  /* selector de tipo */
+  .type-selector {
+    display: flex;
+    gap: 0;
+    margin-bottom: 1.8rem;
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+
+  .type-btn {
+    flex: 1;
+    padding: 0.8rem 1rem;
+    background: transparent;
+    border: none;
+    color: var(--text-dim);
+    font-family: var(--ff-title);
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+    position: relative;
+    border-right: 1px solid var(--border);
+  }
+  .type-btn:last-child { border-right: none; }
+  .type-btn:hover { background: var(--bg3); color: var(--text); }
+  .type-btn.active {
+    background: rgba(200,146,42,0.12);
+    color: var(--amber-glow);
+  }
+  .type-btn.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--amber);
+  }
+
+  /* barra de búsqueda */
+  .search-row {
+    display: flex;
+    gap: 0.6rem;
+    margin-bottom: 2rem;
+  }
+
+  .search-input {
+    flex: 1;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    color: var(--text-bright);
+    font-family: var(--ff-mono);
+    font-size: 0.85rem;
+    padding: 0.7rem 1rem;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    letter-spacing: 0.05em;
+  }
+  .search-input::placeholder { color: var(--text-dim); }
+  .search-input:focus {
+    border-color: var(--amber-dim);
+    box-shadow: 0 0 0 2px rgba(200,146,42,0.1);
+  }
+
+  .btn-action {
+    padding: 0.7rem 1.4rem;
+    font-family: var(--ff-title);
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    border: 1px solid;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s, transform 0.1s;
+    white-space: nowrap;
+  }
+  .btn-action:active { transform: scale(0.97); }
+
+  .btn-search {
+    background: rgba(200,146,42,0.15);
+    border-color: var(--amber-dim);
+    color: var(--amber-glow);
+  }
+  .btn-search:hover { background: rgba(200,146,42,0.3); }
+
+  .btn-clear {
+    background: transparent;
+    border-color: var(--border);
+    color: var(--text-dim);
+  }
+  .btn-clear:hover { border-color: var(--text-dim); color: var(--text); background: var(--bg3); }
+
+  /* Contador de resultados */
+  .results-meta {
+    font-family: var(--ff-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .results-meta .count { color: var(--amber); }
+
+  /* TABLA */
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+  }
+
+  thead tr {
+    background: var(--bg2);
+    border-bottom: 2px solid var(--amber-dim);
+  }
+
+  thead th {
+    font-family: var(--ff-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--amber-dim);
+    padding: 0.9rem 1rem;
+    text-align: left;
+    font-weight: 400;
+    white-space: nowrap;
+  }
+
+  tbody tr {
+    border-bottom: 1px solid rgba(58,52,40,0.5);
+    transition: background 0.15s;
+  }
+  tbody tr:hover { background: rgba(200,146,42,0.04); }
+  tbody tr:last-child { border-bottom: none; }
+
+  tbody td {
+    padding: 0.85rem 1rem;
+    vertical-align: top;
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  .cell-id {
+    font-family: var(--ff-mono);
+    font-size: 0.7rem;
+    color: var(--text-dim);
+  }
+
+  .cell-name {
+    font-family: var(--ff-title);
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-bright);
+    letter-spacing: 0.04em;
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 0.1rem 0.5rem;
+    font-family: var(--ff-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    border: 1px solid currentColor;
+  }
+  .badge-tier1 { color: var(--green-glow); }
+  .badge-tier2 { color: var(--blue-glow); }
+  .badge-damage { color: var(--red-glow); }
+  .badge-effect { color: var(--amber); }
+  .badge-neutral { color: var(--text-dim); }
+
+  .cell-desc {
+    font-style: italic;
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    max-width: 260px;
+  }
+
+  .no-results {
+    text-align: center;
+    padding: 4rem 2rem;
+    font-style: italic;
+    color: var(--text-dim);
+    font-size: 1.1rem;
+  }
+  .no-results span {
+    display: block;
+    font-family: var(--ff-mono);
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    opacity: 0.3;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .row-appear {
+    animation: fadeUp 0.3s ease both;
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--amber-dim); }
+
+  /* ── DIVIDER ORNAMENTAL ── */
+  .divider {
+    text-align: center;
+    margin: 2rem 0;
+    position: relative;
+    color: var(--border);
+    font-size: 0.7rem;
+    letter-spacing: 0.5em;
+  }
+  .divider::before {
+    content: '';
+    position: absolute;
+    left: 0; right: 0; top: 50%;
+    height: 1px;
+    background: var(--border);
+  }
+  .divider span {
+    position: relative;
+    background: var(--panel);
+    padding: 0 1rem;
+    color: var(--amber-dim);
+    font-family: var(--ff-mono);
+  }
+
+  /* Páginas futuras (deshabilitadas) */
+  .nav-btn.disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  /* tooltip de "próximamente" */
+  .nav-btn .btn-tag.soon { color: var(--text-dim); }
+
+  @media (max-width: 600px) {
+    .search-row { flex-wrap: wrap; }
+    .btn-action { flex: 1; text-align: center; }
+    .consultar-panel { padding: 1.2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     HEADER
+═══════════════════════════════════════════ -->
+<header class="site-header">
+  <div class="header-ornament">✦ Sistema de Campaña ✦</div>
+  <h1 class="site-title">Compendio del Maestro</h1>
+  <p class="site-subtitle">Registro de enemigos, efectos e inventario</p>
+</header>
+
+<!-- ══════════════════════════════════════════
+     INDEX / NAVEGACIÓN
+═══════════════════════════════════════════ -->
+<nav id="index">
+  <div class="section-label">Módulos del sistema</div>
+  <div class="nav-grid">
+
+    <a href="#consultar" class="nav-btn" style="--accent: var(--amber);">
+      <span class="btn-tag">ACTIVO</span>
+      <span class="btn-icon">📖</span>
+      <span class="btn-title">Consultar</span>
+      <span class="btn-desc">Busca enemigos, efectos e ítems</span>
+    </a>
+
+    <button class="nav-btn disabled" style="--accent: var(--blue);">
+      <span class="btn-tag soon">PRONTO</span>
+      <span class="btn-icon">⚔️</span>
+      <span class="btn-title">Combate</span>
+      <span class="btn-desc">Gestor de encuentros y turnos</span>
+    </button>
+
+    <button class="nav-btn disabled" style="--accent: var(--green);">
+      <span class="btn-tag soon">PRONTO</span>
+      <span class="btn-icon">🎒</span>
+      <span class="btn-title">Inventario</span>
+      <span class="btn-desc">Administra el equipo del grupo</span>
+    </button>
+
+    <button class="nav-btn disabled" style="--accent: var(--red);">
+      <span class="btn-tag soon">PRONTO</span>
+      <span class="btn-icon">🗺️</span>
+      <span class="btn-title">Campaña</span>
+      <span class="btn-desc">Mapas, misiones y narrativa</span>
+    </button>
+
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════════
+     CONSULTAR
+═══════════════════════════════════════════ -->
+<section id="consultar">
+  <div class="section-label">Módulo · Consultar</div>
+
+  <div class="consultar-panel">
+
+    <!-- Selector de tipo -->
+    <div class="type-selector">
+      <button class="type-btn active" data-type="enemigos">⚔️ Enemigos</button>
+      <button class="type-btn" data-type="efectos">💀 Efectos de Estado</button>
+      <button class="type-btn" data-type="items">🎒 Ítems</button>
+    </div>
+
+    <!-- Búsqueda -->
+    <div class="search-row">
+      <input
+        class="search-input"
+        id="searchInput"
+        type="text"
+        placeholder="Buscar por nombre, ID, tier, daño…"
+        autocomplete="off"
+      >
+      <button class="btn-action btn-search" id="btnSearch">Buscar</button>
+      <button class="btn-action btn-clear" id="btnClear">Limpiar</button>
+    </div>
+
+    <!-- Meta resultados -->
+    <div class="results-meta" id="resultsMeta">
+      <span>Mostrando <span class="count" id="countNum">–</span> resultados</span>
+    </div>
+
+    <!-- Tabla -->
+    <div class="table-wrap" id="tableWrap">
+      <div class="no-results"><span>⏳</span>Cargando datos…</div>
+    </div>
+
+  </div>
+</section>
+
+<script>
+// ══════════════════════════════
+//  DATOS EMBEBIDOS (JSONs)
+// ══════════════════════════════
+const DATA = {
+  enemigos: [
+    {"id":1,"name":"Bandido","Tier":"1","Velocidad":"3","Vida":"20","Armadura":"0","Daño":"2d6","Rango":"1","Accion":"d20: 10-20","Extras":"critico causa sangrado; en 5 o 6 inflige sangrado","Xp":"5 x kill, 2 por asistencia"},
+    {"id":2,"name":"Ezcaramuza","Tier":"1","Velocidad":"1","Vida":"15","Armadura":"0","Daño":"1d6","Rango":"3","Accion":"d20: 10-20","Extras":"ataque variable por distancia","Xp":"5 x kill, 2 por asistencia"},
+    {"id":3,"name":"Forajido","Tier":"1","Velocidad":"2","Vida":"30","Armadura":"media","Daño":"1d6","Rango":"2","Accion":"d20: 10-20","Extras":"N/A","Xp":"5 x kill, 2 por asistencia"},
+    {"id":4,"name":"Sub-Lider","Tier":"1","Velocidad":"2","Vida":"25","Armadura":"ligera","Daño":"melee 2d6 / rango 1d6","Rango":"1-3","Accion":"melee 5-20 / rango 6-10","Extras":"invoca buff +1 mov +2 daño por 3 turnos","Xp":"15 x kill, 6 por asistencia"},
+    {"id":5,"name":"Lider","Tier":"1","Velocidad":"3","Vida":"50","Armadura":"media","Daño":"2d6","Rango":"1","Accion":"d20: 8-20","Extras":"buff aliados, carga, cegar enemigo","Xp":"50 x kill, 15 por asistencia"},
+    {"id":6,"name":"Ex convicto","Tier":"2","Velocidad":"3","Vida":"30","Armadura":"media","Daño":"3d6","Rango":"1","Accion":"d10: 5-10","Extras":"ataque libre, sangrado","Xp":"20 x kill, 8 por asistencia"},
+    {"id":7,"name":"Caudillo","Tier":"2","Velocidad":"2","Vida":"20","Armadura":"0","Daño":"1d6 splash","Rango":"3","Accion":"d20: 10-20","Extras":"quemadura 4 daño por 3 turnos","Xp":"20 x kill, 8 por asistencia"},
+    {"id":8,"name":"Tirador","Tier":"2","Velocidad":"2","Vida":"25","Armadura":"ligera","Daño":"2d6","Rango":"4","Accion":"d20: 8-20","Extras":"ataque libre","Xp":"20 x kill, 8 por asistencia"},
+    {"id":9,"name":"Cazador furtivo","Tier":"2","Velocidad":"2","Vida":"30","Armadura":"media","Daño":"2d6 melee/rango","Rango":"2","Accion":"d20: 10-20","Extras":"trampas, cono, invoca perro","Xp":"25 x kill, 12 por asistencia"},
+    {"id":10,"name":"Perro de caza","Tier":"1","Velocidad":"4","Vida":"10","Armadura":"0","Daño":"1d6","Rango":"1","Accion":"d20: 12-20","Extras":"inmoviliza enemigo","Xp":"5 x kill, 2 por asistencia"},
+    {"id":11,"name":"Merodeador","Tier":"2","Velocidad":"2","Vida":"40","Armadura":"ligera","Daño":"2d6","Rango":"2","Accion":"d20: 10-20","Extras":"teletransporte y jala enemigos","Xp":"25 x kill, 12 por asistencia"},
+    {"id":12,"name":"Mano derecha","Tier":"2","Velocidad":"2","Vida":"40","Armadura":"media","Daño":"2d6","Rango":"3","Accion":"d20: 8-20","Extras":"venganza y contraataque","Xp":"50 x kill, 20 por asistencia"},
+    {"id":13,"name":"Cabecilla","Tier":"2","Velocidad":"3","Vida":"100","Armadura":"media","Daño":"3d6","Rango":"4","Accion":"d20: 7-20","Extras":"foco de enemigos y venganza","Xp":"100 x kill, 50 por asistencia"},
+    {"id":14,"name":"Zombie","Tier":"1","Velocidad":"1","Vida":"30","Armadura":"0","Daño":"1d6","Rango":"1","Accion":"d20: 12-20","Extras":"revive, infeccion, decadencia","Xp":"5 x kill, 2 por asistencia"},
+    {"id":15,"name":"Esqueleto","Tier":"1","Velocidad":"2","Vida":"20","Armadura":"0","Daño":"1d6","Rango":"1","Accion":"d20: 12-20","Extras":"revive","Xp":"5 x kill, 2 por asistencia"},
+    {"id":16,"name":"Grandullon","Tier":"1","Velocidad":"2","Vida":"50","Armadura":"0","Daño":"2d6","Rango":"1","Accion":"d20: 12-20","Extras":"infeccion y decadencia","Xp":"20 x kill, 8 por asistencia"},
+    {"id":17,"name":"Gritona","Tier":"1","Velocidad":"2","Vida":"20","Armadura":"0","Daño":"1d6","Rango":"3","Accion":"d20: 12-20","Extras":"aturde enemigos","Xp":"20 x kill, 8 por asistencia"},
+    {"id":18,"name":"Carnicero","Tier":"2","Velocidad":"2","Vida":"70","Armadura":"0","Daño":"3d6","Rango":"1","Accion":"d20: 10-20","Extras":"infeccion fuerte","Xp":"50 x kill, 20 por asistencia"},
+    {"id":19,"name":"Escupidora","Tier":"2","Velocidad":"2","Vida":"20","Armadura":"0","Daño":"2d6","Rango":"3","Accion":"d20: 10-20","Extras":"ataque en area","Xp":"30 x kill, 15 por asistencia"},
+    {"id":20,"name":"Acechador","Tier":"2","Velocidad":"4","Vida":"20","Armadura":"0","Daño":"2d6","Rango":"1","Accion":"d20: 10-20","Extras":"sigilo y sangrado","Xp":"25 x kill, 12 por asistencia"}
+  ],
+  efectos: [
+    {"id":1,"name":"Sangrado","Daño":"1d4","Duracion":"2","Efecto":"ignora armadura","Interacciones":"se elimina con incendiado o incinerado","Descripcion":"sangrado ligero continuo"},
+    {"id":2,"name":"Hemorragia","Daño":"2d6","Duracion":"3","Efecto":"ignora armadura","Interacciones":"se elimina con incendiado o incinerado","Descripcion":"sangrado fuerte continuo"},
+    {"id":3,"name":"Veneno","Daño":"1d6","Duracion":"hasta curarse","Efecto":"daño continuo","Interacciones":"se elimina con antidoto","Descripcion":"veneno basico persistente"},
+    {"id":4,"name":"Toxina","Daño":"2d6","Duracion":"hasta curarse","Efecto":"daño continuo fuerte","Interacciones":"se elimina con antidoto","Descripcion":"veneno avanzado"},
+    {"id":5,"name":"Infeccion","Daño":"2d6","Duracion":"1","Efecto":"daño","Interacciones":"se elimina con pocion o medicina","Descripcion":"infeccion leve"},
+    {"id":6,"name":"Necrosis","Daño":"3d6","Duracion":"2","Efecto":"daño fuerte","Interacciones":"se elimina con pocion o medicina","Descripcion":"infeccion avanzada"},
+    {"id":7,"name":"Incendiado","Daño":"1d6","Duracion":"2","Efecto":"daño por fuego","Interacciones":"no aplica si esta mojado","Descripcion":"quemadura ligera"},
+    {"id":8,"name":"Incinerado","Daño":"2d6","Duracion":"2","Efecto":"daño por fuego fuerte","Interacciones":"no aplica si esta mojado","Descripcion":"quemadura intensa"},
+    {"id":9,"name":"Realentizado","Daño":"0","Duracion":"2","Efecto":"reduce velocidad","Interacciones":"ninguna","Descripcion":"movimiento reducido"},
+    {"id":10,"name":"Inmovilizado","Daño":"0","Duracion":"1","Efecto":"no puede moverse","Interacciones":"ninguna","Descripcion":"bloqueo total de movimiento"},
+    {"id":11,"name":"Estatica","Daño":"1d6","Duracion":"1","Efecto":"daño electrico","Interacciones":"x2 daño si mojado, x1.5 si tiene metal","Descripcion":"carga electrica leve"},
+    {"id":12,"name":"Electrificado","Daño":"2d6","Duracion":"2","Efecto":"daño electrico en area","Interacciones":"x2 daño si mojado, propaga estatica","Descripcion":"descarga electrica fuerte"},
+    {"id":13,"name":"Heladura","Daño":"1d4","Duracion":"2","Efecto":"ralentiza","Interacciones":"2 acumulaciones causan congelacion","Descripcion":"frio leve"},
+    {"id":14,"name":"Congelacion","Daño":"1d6","Duracion":"2","Efecto":"inmoviliza","Interacciones":"proviene de heladura","Descripcion":"congelamiento total"},
+    {"id":15,"name":"Anti-healing","Daño":"0","Duracion":"2","Efecto":"reduce curacion","Interacciones":"ninguna","Descripcion":"reduce la curacion a la mitad"},
+    {"id":16,"name":"Ceguera","Daño":"0","Duracion":"1","Efecto":"reduce precision","Interacciones":"ninguna","Descripcion":"dificulta ataques"},
+    {"id":17,"name":"Stun","Daño":"0","Duracion":"1","Efecto":"pierde turno","Interacciones":"ninguna","Descripcion":"no puede actuar"},
+    {"id":18,"name":"Confusion","Daño":"0","Duracion":"2","Efecto":"50/50 atacar aliado","Interacciones":"ninguna","Descripcion":"ataques aleatorios"},
+    {"id":19,"name":"Conversion","Daño":"0","Duracion":"combate","Efecto":"ataca aliados","Interacciones":"ninguna","Descripcion":"control total del enemigo"},
+    {"id":20,"name":"Mojado","Daño":"0","Duracion":"3","Efecto":"estado de agua","Interacciones":"afecta fuego y electricidad","Descripcion":"objetivo cubierto de agua"},
+    {"id":21,"name":"Miedo","Daño":"0","Duracion":"1","Efecto":"huye","Interacciones":"ninguna","Descripcion":"enemigo huye y pierde turno"}
+  ],
+  items: [
+    {"id":1,"name":"Espada Larga","description":"Una espada larga es un arma de filo que se utiliza para el combate cuerpo a cuerpo. Es más larga que una espada corta y generalmente tiene una hoja recta y afilada. La espada larga es conocida por su alcance y versatilidad, lo que la convierte en una opción popular entre los guerreros y aventureros.","damage":"1d8"}
+  ]
+};
+
+// ══════════════════════════════
+//  ESTADO
+// ══════════════════════════════
+let currentType = 'enemigos';
+let currentQuery = '';
+
+// ══════════════════════════════
+//  COLUMNAS POR TIPO
+// ══════════════════════════════
+const COLUMNS = {
+  enemigos: [
+    { key: 'id',        label: '#',          render: v => `<span class="cell-id">#${String(v).padStart(2,'0')}</span>` },
+    { key: 'name',      label: 'Nombre',     render: v => `<span class="cell-name">${v}</span>` },
+    { key: 'Tier',      label: 'Tier',       render: v => `<span class="badge badge-tier${v}">T${v}</span>` },
+    { key: 'Vida',      label: 'Vida',       render: v => v },
+    { key: 'Armadura',  label: 'Armadura',   render: v => v === '0' ? '<span style="color:var(--text-dim)">—</span>' : v },
+    { key: 'Daño',      label: 'Daño',       render: v => `<span class="badge badge-damage">${v}</span>` },
+    { key: 'Velocidad', label: 'Vel.',       render: v => v },
+    { key: 'Rango',     label: 'Rango',      render: v => v },
+    { key: 'Extras',    label: 'Habilidades',render: v => `<span class="cell-desc">${v}</span>` },
+    { key: 'Xp',        label: 'XP',         render: v => v },
+  ],
+  efectos: [
+    { key: 'id',             label: '#',          render: v => `<span class="cell-id">#${String(v).padStart(2,'0')}</span>` },
+    { key: 'name',           label: 'Efecto',     render: v => `<span class="cell-name">${v}</span>` },
+    { key: 'Daño',           label: 'Daño',       render: v => v === '0' ? '<span style="color:var(--text-dim)">—</span>' : `<span class="badge badge-damage">${v}</span>` },
+    { key: 'Duracion',       label: 'Duración',   render: v => `<span class="badge badge-effect">${v}</span>` },
+    { key: 'Efecto',         label: 'Efecto',     render: v => v },
+    { key: 'Interacciones',  label: 'Interacciones', render: v => `<span class="cell-desc">${v}</span>` },
+    { key: 'Descripcion',    label: 'Descripción',render: v => `<span class="cell-desc">${v}</span>` },
+  ],
+  items: [
+    { key: 'id',          label: '#',          render: v => `<span class="cell-id">#${String(v).padStart(2,'0')}</span>` },
+    { key: 'name',        label: 'Nombre',     render: v => `<span class="cell-name">${v}</span>` },
+    { key: 'damage',      label: 'Daño',       render: v => `<span class="badge badge-damage">${v}</span>` },
+    { key: 'description', label: 'Descripción',render: v => `<span class="cell-desc">${v}</span>` },
+  ]
+};
+
+// ══════════════════════════════
+//  FILTRAR
+// ══════════════════════════════
+function filterData(type, query) {
+  const rows = DATA[type];
+  if (!query.trim()) return rows;
+  const q = query.toLowerCase().trim();
+  return rows.filter(row =>
+    Object.values(row).some(v =>
+      String(v).toLowerCase().includes(q)
+    )
+  );
+}
+
+// ══════════════════════════════
+//  RENDERIZAR TABLA
+// ══════════════════════════════
+function renderTable(type, query) {
+  const cols = COLUMNS[type];
+  const rows = filterData(type, query);
+  const wrap = document.getElementById('tableWrap');
+  const countEl = document.getElementById('countNum');
+
+  countEl.textContent = rows.length;
+
+  if (rows.length === 0) {
+    wrap.innerHTML = `<div class="no-results"><span>🔍</span>Sin resultados para "<em>${query}</em>"</div>`;
+    return;
+  }
+
+  const thead = cols.map(c => `<th>${c.label}</th>`).join('');
+  const tbody = rows.map((row, i) => {
+    const cells = cols.map(c => `<td>${c.render(row[c.key] ?? '—')}</td>`).join('');
+    return `<tr class="row-appear" style="animation-delay:${i * 0.03}s">${cells}</tr>`;
+  }).join('');
+
+  wrap.innerHTML = `
+    <table>
+      <thead><tr>${thead}</tr></thead>
+      <tbody>${tbody}</tbody>
+    </table>
+  `;
+}
+
+// ══════════════════════════════
+//  EVENTOS
+// ══════════════════════════════
+document.querySelectorAll('.type-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.type-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentType = btn.dataset.type;
+    currentQuery = '';
+    document.getElementById('searchInput').value = '';
+    renderTable(currentType, '');
+  });
+});
+
+document.getElementById('btnSearch').addEventListener('click', () => {
+  currentQuery = document.getElementById('searchInput').value;
+  renderTable(currentType, currentQuery);
+});
+
+document.getElementById('searchInput').addEventListener('keydown', e => {
+  if (e.key === 'Enter') {
+    currentQuery = e.target.value;
+    renderTable(currentType, currentQuery);
+  }
+});
+
+document.getElementById('btnClear').addEventListener('click', () => {
+  document.getElementById('searchInput').value = '';
+  currentQuery = '';
+  renderTable(currentType, '');
+});
+
+// ══════════════════════════════
+//  INIT
+// ══════════════════════════════
+renderTable('enemigos', '');
+</script>
+</body>
+</html>

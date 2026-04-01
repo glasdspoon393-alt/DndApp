@@ -1,0 +1,191 @@
+[
+    {
+        "id": 1,
+        "name": "Sangrado",
+        "Daño": "1d4",
+        "Duracion": "2",
+        "Efecto": "ignora armadura",
+        "Interacciones": "se elimina con incendiado o incinerado",
+        "Descripcion": "sangrado ligero continuo"
+    },
+    {
+        "id": 2,
+        "name": "Hemorragia",
+        "Daño": "2d6",
+        "Duracion": "3",
+        "Efecto": "ignora armadura",
+        "Interacciones": "se elimina con incendiado o incinerado",
+        "Descripcion": "sangrado fuerte continuo"
+    },
+    {
+        "id": 3,
+        "name": "Veneno",
+        "Daño": "1d6",
+        "Duracion": "hasta curarse",
+        "Efecto": "daño continuo",
+        "Interacciones": "se elimina con antidoto",
+        "Descripcion": "veneno basico persistente"
+    },
+    {
+        "id": 4,
+        "name": "Toxina",
+        "Daño": "2d6",
+        "Duracion": "hasta curarse",
+        "Efecto": "daño continuo fuerte",
+        "Interacciones": "se elimina con antidoto",
+        "Descripcion": "veneno avanzado"
+    },
+    {
+        "id": 5,
+        "name": "Infeccion",
+        "Daño": "2d6",
+        "Duracion": "1",
+        "Efecto": "daño",
+        "Interacciones": "se elimina con pocion o medicina",
+        "Descripcion": "infeccion leve"
+    },
+    {
+        "id": 6,
+        "name": "Necrosis",
+        "Daño": "3d6",
+        "Duracion": "2",
+        "Efecto": "daño fuerte",
+        "Interacciones": "se elimina con pocion o medicina",
+        "Descripcion": "infeccion avanzada"
+    },
+    {
+        "id": 7,
+        "name": "Incendiado",
+        "Daño": "1d6",
+        "Duracion": "2",
+        "Efecto": "daño por fuego",
+        "Interacciones": "no aplica si esta mojado",
+        "Descripcion": "quemadura ligera"
+    },
+    {
+        "id": 8,
+        "name": "Incinerado",
+        "Daño": "2d6",
+        "Duracion": "2",
+        "Efecto": "daño por fuego fuerte",
+        "Interacciones": "no aplica si esta mojado",
+        "Descripcion": "quemadura intensa"
+    },
+    {
+        "id": 9,
+        "name": "Realentizado",
+        "Daño": "0",
+        "Duracion": "2",
+        "Efecto": "reduce velocidad",
+        "Interacciones": "ninguna",
+        "Descripcion": "movimiento reducido"
+    },
+    {
+        "id": 10,
+        "name": "Inmovilizado",
+        "Daño": "0",
+        "Duracion": "1",
+        "Efecto": "no puede moverse",
+        "Interacciones": "ninguna",
+        "Descripcion": "bloqueo total de movimiento"
+    },
+    {
+        "id": 11,
+        "name": "Estatica",
+        "Daño": "1d6",
+        "Duracion": "1",
+        "Efecto": "daño electrico",
+        "Interacciones": "x2 daño si mojado, x1.5 si tiene metal",
+        "Descripcion": "carga electrica leve"
+    },
+    {
+        "id": 12,
+        "name": "Electrificado",
+        "Daño": "2d6",
+        "Duracion": "2",
+        "Efecto": "daño electrico en area",
+        "Interacciones": "x2 daño si mojado, propaga estatica",
+        "Descripcion": "descarga electrica fuerte"
+    },
+    {
+        "id": 13,
+        "name": "Heladura",
+        "Daño": "1d4",
+        "Duracion": "2",
+        "Efecto": "ralentiza",
+        "Interacciones": "2 acumulaciones causan congelacion",
+        "Descripcion": "frio leve"
+    },
+    {
+        "id": 14,
+        "name": "Congelacion",
+        "Daño": "1d6",
+        "Duracion": "2",
+        "Efecto": "inmoviliza",
+        "Interacciones": "proviene de heladura",
+        "Descripcion": "congelamiento total"
+    },
+    {
+        "id": 15,
+        "name": "Anti-healing",
+        "Daño": "0",
+        "Duracion": "2",
+        "Efecto": "reduce curacion",
+        "Interacciones": "ninguna",
+        "Descripcion": "reduce la curacion a la mitad"
+    },
+    {
+        "id": 16,
+        "name": "Ceguera",
+        "Daño": "0",
+        "Duracion": "1",
+        "Efecto": "reduce precision",
+        "Interacciones": "ninguna",
+        "Descripcion": "dificulta ataques"
+    },
+    {
+        "id": 17,
+        "name": "Stun",
+        "Daño": "0",
+        "Duracion": "1",
+        "Efecto": "pierde turno",
+        "Interacciones": "ninguna",
+        "Descripcion": "no puede actuar"
+    },
+    {
+        "id": 18,
+        "name": "Confusion",
+        "Daño": "0",
+        "Duracion": "2",
+        "Efecto": "50/50 atacar aliado",
+        "Interacciones": "ninguna",
+        "Descripcion": "ataques aleatorios"
+    },
+    {
+        "id": 19,
+        "name": "Conversion",
+        "Daño": "0",
+        "Duracion": "combate",
+        "Efecto": "ataca aliados",
+        "Interacciones": "ninguna",
+        "Descripcion": "control total del enemigo"
+    },
+    {
+        "id": 20,
+        "name": "Mojado",
+        "Daño": "0",
+        "Duracion": "3",
+        "Efecto": "estado de agua",
+        "Interacciones": "afecta fuego y electricidad",
+        "Descripcion": "objetivo cubierto de agua"
+    },
+    {
+        "id": 21,
+        "name": "Miedo",
+        "Daño": "0",
+        "Duracion": "1",
+        "Efecto": "huye",
+        "Interacciones": "ninguna",
+        "Descripcion": "enemigo huye y pierde turno"
+    }
+]

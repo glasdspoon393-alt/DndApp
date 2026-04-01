@@ -1,0 +1,27 @@
+{
+  "name": "dnd-compendio-maestro",
+  "version": "1.0.0",
+  "description": "Compendio del Maestro - Sistema de D&D para gestionar enemigos, items y efectos de estado",
+  "type": "module",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node --watch app.js"
+  },
+  "keywords": [
+    "dnd",
+    "roleplay",
+    "dungeons-and-dragons",
+    "compendio"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.18.2",
+    "ejs": "^3.1.10"
+  },
+  "devDependencies": {},
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}

@@ -1,0 +1,56 @@
+[
+    {
+        "id": 1,
+        "name": "Sangrado",
+        "Daño": "1d4",
+        "Duracion": "2",
+        "Efecto": "ignora armadura",
+        "Interacciones": "se elimina con incendiado o incinerado",
+        "Descripcion": "sangrado ligero continuo"
+    },
+    {
+        "id": 2,
+        "name": "Hemorragia",
+        "Daño": "2d6",
+        "Duracion": "3",
+        "Efecto": "ignora armadura",
+        "Interacciones": "se elimina con incendiado o incinerado",
+        "Descripcion": "sangrado fuerte continuo"
+    },
+    {
+        "id": 3,
+        "name": "Veneno",
+        "Daño": "1d6",
+        "Duracion": "hasta curarse",
+        "Efecto": "daño continuo",
+        "Interacciones": "se elimina con antidoto",
+        "Descripcion": "veneno basico persistente"
+    },
+    {
+        "id": 4,
+        "name": "Toxina",
+        "Daño": "2d6",
+        "Duracion": "hasta curarse",
+        "Efecto": "daño continuo fuerte",
+        "Interacciones": "se elimina con antidoto",
+        "Descripcion": "veneno avanzado"
+    },
+    {
+        "id": 5,
+        "name": "Infeccion",
+        "Daño": "2d6",
+        "Duracion": "1",
+        "Efecto": "daño",
+        "Interacciones": "se elimina con pocion o medicina",
+        "Descripcion": "infeccion leve"
+    },
+    {
+        "id": 6,
+        "name": "Necrosis",
+        "Daño": "3d6",
+        "Duracion": "hasta curarse",
+        "Efecto": "daño fuerte especial",
+        "Interacciones": "requiere magia de alto nivel",
+        "Descripcion": "descomposicion mágica"
+    }
+]
