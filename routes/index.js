@@ -13,10 +13,16 @@ router.use(config.API_BASE + '/items', itemsRouter);
 router.use(config.API_BASE + '/efectosdeestado', efectosdeestadoRouter);
 router.use(config.API_BASE + '/combate', combateRouter);
 
+// Interfaces de administración
+router.get('/administracion', (req, res) => {
+  res.render('admin', { modulo: req.query.modulo || 'enemigos' });
+});
+
 // Ruta de bienvenida
 router.get('/', (req, res) => {
   res.send(`
     <h1>Bienvenido a Compendio del Maestro</h1>
+    <p><a href="/administracion">Abrir panel de administración</a></p>
     <p>APIs disponibles:</p>
     <ul>
       <li><a href="${config.API_BASE}/enemigos">${config.API_BASE}/enemigos</a></li>
@@ -28,7 +34,7 @@ router.get('/', (req, res) => {
 });
 
 router.get('/combate', (req, res) => {
-  res.render('combate');
+  res.redirect('/administracion?modulo=combate');
 });
 
 export default router;
